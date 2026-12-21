@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticketcapacityservice
+  namespace: scm-4292
+spec:
+  type: ClusterIP
+  selector:
+    app: ticketcapacityservice
+  ports:
+    - port: 5267
+      targetPort: 5267
+      protocol: TCP

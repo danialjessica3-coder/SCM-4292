@@ -1,0 +1,24 @@
+{
+  "assignmentNumber": 4292,
+  "projectName": "Events Booking System",
+  "serviceA": "BookingService",
+  "serviceB": "TicketCapacityService",
+  "businessRule": {
+    "maxSeatsPerBooking": 3
+  },
+  "resources": [
+    {
+      "id": "4292-R1",
+      "initialCapacity": 4312
+    },
+    {
+      "id": "4292-R2",
+      "initialCapacity": 4317
+    },
+    {
+      "id": "4292-R3",
+      "initialCapacity": 4322
+    }
+  ],
+  "namespace": "scm-4292"
+}

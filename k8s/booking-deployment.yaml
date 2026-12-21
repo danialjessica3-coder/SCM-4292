@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookingservice
+  namespace: scm-4292
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookingservice
+  template:
+    metadata:
+      labels:
+        app: bookingservice
+    spec:
+      containers:
+        - name: bookingservice
+          image: scm-4292-booking:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5040
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:5040"
+            - name: TICKETCAPACITY_GRPC_ADDRESS
+              value: "http://ticketcapacityservice:5267"
+          envFrom:
+            - secretRef:
+                name: scm-4292-secrets

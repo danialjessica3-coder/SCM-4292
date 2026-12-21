@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticketcapacityservice
+  namespace: scm-4292
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ticketcapacityservice
+  template:
+    metadata:
+      labels:
+        app: ticketcapacityservice
+    spec:
+      containers:
+        - name: ticketcapacityservice
+          image: scm-4292-ticketcapacity:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5267
